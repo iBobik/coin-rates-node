@@ -49,6 +49,7 @@ describe('lib/providers', function() {
 						throw new Error('Expected an error');
 					}).catch(error => {
 						assert.ok(new RegExp([
+							'bad request', // Added for generic HTTP errors from ofetch
 							'invalid symbol',// binance
 							'unknown symbol',// bitfinex
 							'invalid product',// bitflyer
@@ -56,7 +57,7 @@ describe('lib/providers', function() {
 							`currency pair ${from}_${to} not found`,// coinmate
 							'unsupported currency',// ibexmercado
 							'unknown asset pair',// kraken
-							'instrument ID does not exist',// okx
+							'instrument ID (or Spread ID )?do(es not|esn\'t) exist\\.', // okx - adjusted for possessive and period
 						].join('|'), 'i').test(error.message), error.message);
 					});
 				});

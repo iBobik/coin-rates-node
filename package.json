@@ -2,12 +2,15 @@
   "name": "coin-rates",
   "version": "1.2.0",
   "description": "Fetch currency exchange rate for coin/fiat currency pairs",
-  "main": "index.js",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
   "directories": {
     "lib": "lib",
     "test": "test"
   },
   "scripts": {
+    "build": "tsc",
+    "prepare": "npm run build",
     "test": "npm run test:unit",
     "test:unit": "./node_modules/.bin/mocha --recursive ./test/unit"
   },
@@ -31,9 +34,12 @@
   },
   "homepage": "https://github.com/bleskomat/coin-rates-node#readme",
   "dependencies": {
-    "async": "3.2.4"
+    "async": "3.2.4",
+    "ofetch": "^1.4.1"
   },
   "devDependencies": {
-    "mocha": "10.2.0"
+    "@types/node": "^24.3.0",
+    "mocha": "10.2.0",
+    "typescript": "^5.9.2"
   }
 }
